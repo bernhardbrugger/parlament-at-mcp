@@ -127,3 +127,8 @@ Each entry: what was measured or decided, when, and why. Add to it whenever the 
 
 - `npm audit` flagged `minimatch` 10.2.6 (GHSA-g3hv-75wg-m249, first patched 11.0.1, no 10.x backport). ESLint 10.14 and typescript-eslint 8.72 still declare `^10`. The override `"minimatch": "11.0.1"` (lowest patched, engines `18 || 20 || >=22`) keeps lint working: rules fire, ignore patterns (`coverage/`) still match, `npm run check` passes. Drop the override once ESLint and typescript-eslint depend on a fixed minimatch themselves.
 - On 2026-11-03 07:40 CET both search endpoints (`vts/data` and `vts/form`) answered HTTP 500 for valid bodies. The error JSON comes from the Parliament's own `FilterFormService` (`JSONObject["meta"] not found` for data, `JSONObject["navigators"] not found` for the form): its search backend returned something without these keys. Our request shape was unchanged and worked on 2026-11-02, so no code change; the tool reports "Das Parlament hat nicht geantwortet". Re-check before treating it as an interface change.
+
+## 2026-12-01 · cross-spawn 7.1.2
+
+- `npm audit` flagged `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical, Windows only: command injection when spawning batch files; published 2026-12-01, first patched 7.1.0). It comes in through `@modelcontextprotocol/sdk` (client stdio transport, which this server does not use) and `eslint`; both declare `^7`, so the lock file alone moves, no override.
+- 7.1.2 instead of 7.1.0: 7.1.1 fixes a second Windows injection (GHSA-w3gc-668g-rf8f, high) and 7.1.2 fixes a 7.1.0 regression for batch files found in `PATH`. All 7.1.x declare `node >= 8`; 8.0.0 needs Node 22.13 and is not taken.
