@@ -132,3 +132,8 @@ Each entry: what was measured or decided, when, and why. Add to it whenever the 
 
 - `npm audit` flagged `cross-spawn` 7.0.6 (GHSA-ghv9-86vm-4v8m, critical, Windows only: command injection when spawning batch files; published 2026-12-01, first patched 7.1.0). It comes in through `@modelcontextprotocol/sdk` (client stdio transport, which this server does not use) and `eslint`; both declare `^7`, so the lock file alone moves, no override.
 - 7.1.2 instead of 7.1.0: 7.1.1 fixes a second Windows injection (GHSA-w3gc-668g-rf8f, high) and 7.1.2 fixes a 7.1.0 regression for batch files found in `PATH`. All 7.1.x declare `node >= 8`; 8.0.0 needs Node 22.13 and is not taken.
+
+## 2026-12-01 · minimatch override removed
+
+- Dependabot alert GHSA-cf2h-pxjq-68xw (high, published 2026-12-01: quadratic compile time for long wildcard patterns, `>= 11.0.0, <= 11.0.6`, first patched 11.0.7) hit the pinned 11.0.1. Dependabot's own update run failed because the override in `package.json` fixed the version.
+- The condition for dropping the override (2026-11-03) is met: `eslint` 10.15 and `@eslint/config-array` 0.23.6 declare `^11.0.5`, `@typescript-eslint/typescript-estree` 8.73 declares `^11.0.1`. Without the override npm resolves 11.0.10 (latest 11.x, same publisher; engines `20 || >=22`, inside our CI matrix 20 and 22). Checked: `npm audit` 0, `npm run check` 444/444, ESLint rules still fire and `coverage/` is still ignored.
