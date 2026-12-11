@@ -17,7 +17,7 @@ Each entry: what was measured or decided, when, and why. Add to it whenever the 
 - **Paging:** 50 rows per page via `pageNumber=N` (starting at 1). A page past the end returns 200 with zero rows. `rowsPerPage` is not accepted (HTTP 500). `showAll=true` returns everything in one response: 6.8 MB for the 7,562 inquiries of the XXVIII. GP. The client therefore pages and only uses `all` for small result sets.
 - **Order:** newest first by default.
 - **Search:** `SUCH` is matched against the subject ("Betreff"); the value must be an array. An answer's subject repeats the inquiry's subject plus "zu 6817/J".
-- **Type filter `JMAB`:** `J_JPR_M` = written inquiries, `AB_ABPR_ABM` = answers. The server **cannot combine both**: two values, or no value, return inquiries only. `parl_anfragen` takes one type per call.
+- **Type filter `JMAB`:** `J_JPR_M` = inquiries (written `J`, `JPR`, and oral `M` from question time; see 2026-12-11), `AB_ABPR_ABM` = answers. The server **cannot combine both**: two values, or no value, return inquiries only. `parl_anfragen` takes one type per call.
 - **Count cap:** without a legislative period the reported count stops at 20,004 (same number with and without type filter), so it is a lower bound. The tool says so and asks to narrow with `gp` or `suche`.
 - **Header quirk:** the two `link` columns have **no `rnr`**; positions fall back to the index in the header array. The list does not say who asked: that is on the detail page.
 - Cells contain HTML: the type is `<span title="Schriftliche Anfrage">J</span>`, the status a `<div class="status" title="...">`. We read the `title` attributes.
@@ -137,3 +137,8 @@ Each entry: what was measured or decided, when, and why. Add to it whenever the 
 
 - Dependabot alert GHSA-cf2h-pxjq-68xw (high, published 2026-12-01: quadratic compile time for long wildcard patterns, `>= 11.0.0, <= 11.0.6`, first patched 11.0.7) hit the pinned 11.0.1. Dependabot's own update run failed because the override in `package.json` fixed the version.
 - The condition for dropping the override (2026-11-03) is met: `eslint` 10.15 and `@eslint/config-array` 0.23.6 declare `^11.0.5`, `@typescript-eslint/typescript-estree` 8.73 declares `^11.0.1`. Without the override npm resolves 11.0.10 (latest 11.x, same publisher; engines `20 || >=22`, inside our CI matrix 20 and 22). Checked: `npm audit` 0, `npm run check` 444/444, ESLint rules still fire and `coverage/` is still ignored.
+
+## 2026-12-11 · Oral inquiries at the top of the inquiry list
+
+- The maintenance canary failed: the newest row of `WFP_005` with `JMAB=J_JPR_M` was `120/M` ("Mündliche Anfrage", dated 2026-12-11, question time), not a `/J`. The filter has always included `M` (and `JPR`); the canary and `smoke:live` simply assumed the newest inquiry is written. Parser and links are correct (`/gegenstand/XXVIII/M/120`).
+- Fix: both checks accept `J`, `JPR` and `M`; the `parl_anfragen` description no longer says "written" only. No behaviour change; filtering oral inquiries out would be a separate decision.

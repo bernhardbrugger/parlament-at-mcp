@@ -12,7 +12,7 @@ await client.connect(transport);
 
 const calls = [
   ['parl_abgeordnete', { name: 'Rendi-Wagner', limit: 2 }, /Rendi-Wagner/],
-  ['parl_anfragen', { gp: 28, limit: 3 }, /\/J/],
+  ['parl_anfragen', { gp: 28, limit: 3 }, /\/(J|JPR|M)\b/],
   ['parl_gegenstand', { gp: 28, zitation: '6209/AB' }, /Beantwortet durch/],
   ['parl_gegenstaende', { gp: 28, limit: 2 }, /Regierungsvorlage/],
   ['parl_gegenstand', { gp: 28, zitation: '251/I' }, /Verfahren:/],
@@ -35,7 +35,7 @@ const calls = [
   [
     'parl_anfragen',
     { gp: 28, limit: 5, kompakt: true },
-    /\n- \d+\/J · \d{4}-\d{2}-\d{2} · .+ · https:\/\/www\.parlament\.gv\.at\/[\s\S]*Kompaktansicht/,
+    /\n- \d+\/(J|JPR|M) · \d{4}-\d{2}-\d{2} · .+ · https:\/\/www\.parlament\.gv\.at\/[\s\S]*Kompaktansicht/,
   ],
   [
     'parl_suche',

@@ -31,7 +31,7 @@ describe('list endpoints keep the columns the parsers read', () => {
     expect(labels(resp)).toEqual(expect.arrayContaining(['Aktualisierung', 'Art', 'Betreff', 'Nr.', 'Status', 'link']));
     const items = parseAnfragen(resp);
     expect(items.length).toBeGreaterThan(10);
-    expect(items[0]!.url).toMatch(/^https:\/\/www\.parlament\.gv\.at\/gegenstand\/XXVIII\/J\/\d+$/);
+    expect(items[0]!.url).toMatch(/^https:\/\/www\.parlament\.gv\.at\/gegenstand\/XXVIII\/(J|JPR|M)\/\d+$/);
   });
 
   it('items (101)', async () => {

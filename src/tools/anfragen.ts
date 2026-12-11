@@ -136,7 +136,7 @@ export function registerAnfragen(server: McpServer, client: ParlamentClient): vo
     {
       title: 'Parlamentarische Anfragen und Anfragebeantwortungen suchen',
       description:
-        'Sucht schriftliche parlamentarische Anfragen und deren Beantwortungen im Nationalrat oder Bundesrat, neueste zuerst. ' +
+        'Sucht parlamentarische Anfragen (schriftliche J, mündliche M aus der Fragestunde) und deren Beantwortungen im Nationalrat oder Bundesrat, neueste zuerst. ' +
         'Filter: Gesetzgebungsperiode (gp, z. B. "XXVIII" oder 28), Art (Anfrage oder Beantwortung, getrennt abgefragt) und Suchbegriff (im Betreff). ' +
         'Die Liste enthält Nummer, Datum, Betreff, Status und Link, aber NICHT, wer die Anfrage gestellt hat; ' +
         'das (Partei, Ministerium) liefert parl_gegenstand zur jeweiligen Nummer. Ohne gp ist die Trefferzahl auf rund 20.000 begrenzt. ' +
